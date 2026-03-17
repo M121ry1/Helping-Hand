@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About Us - Helping Hands </title>
+    <style>
+        body { margin:0; font-family:Arial, sans-serif; line-height: 1.6; color: #333; }
+        header { background:#2c7be5; color:rgb(225, 226, 231); padding:15px; text-align:center; }
+        nav { background:#333; display:flex; justify-content:center; position: sticky; top: 0; }
+        nav a { color:rgb(226, 231, 237); padding:14px 20px; text-decoration:none; }
+        nav a:hover { background:#3996f2; }
+        
+        .container { max-width: 1000px; margin: auto; padding: 40px 20px; }
+        h2 { color: #4d86f8; border-bottom: 2px solid #cdd5df; padding-bottom: 10px; }
+        
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 20px; }
+        .info-card { background: #f2f4f6; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .info-card img { width: 100%; border-radius: 5px; margin-bottom: 15px; height: 200px; object-fit: cover; }
+        
+        .gov-section { background: #ebecee; padding: 30px; border-radius: 10px; margin-top: 40px; }
+        .tag { background: #1d1d1d; color: rgb(229, 232, 237); padding: 3px 8px; border-radius: 4px; font-size: 0.8em; }
+        :root { --bg-light: #0b6ccd; }
+        footer { background:#222; color:rgb(231, 231, 235); text-align:center; padding:20px; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>About Our Foundation</h1>
+    <p>Empowering Families Through Knowledge and Care</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="programs.html">Programs</a>
+    <a href="job.html">Job Opportunities</a>
+    <a href="donate.html">Donate</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<div class="container">
+    <section>
+        <h2>Our Mission</h2>
+        <p>Helping Hands Foundation is dedicated to bridge the gap between cancer diagnosis and successful treatment for children in India. We focus on providing financial, nutritional, and emotional support to families navigating this difficult journey.</p>
+    </section>
+
+    <section class="gov-section">
+        <h2>Government Support Services</h2>
+        <p>Many families are eligible for government aid that can cover 100% of treatment costs. Here are the primary programs available in 2026:</p>
+        
+        <div class="grid">
+            <div class="info-card">
+                <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef" alt="Healthcare Support">
+                <h3>Ayushman Bharat (PM-JAY) <span class="tag">National</span></h3>
+                <p>Provides up to <b>₹5 Lakh</b> per family annually for secondary and tertiary hospitalization.</p>
+                <p>Covers chemotherapy, radiation, and pediatric surgeries across India.</p>
+            </div>
+
+            <div class="info-card">
+                <img src="https://images.unsplash.com/photo-1584515933487-779824d29309" alt="Medical Fund">
+                <h3>Rashtriya Arogya Nidhi (RAN)</h3>
+                <p>A specialized fund providing up to <b>₹15 Lakh</b> for life-threatening diseases like cancer for BPL families.</p>
+                <p>Available at major centers like Tata Memorial Hospital.</p>
+            </div>
+
+            <div class="info-card">
+                <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514" alt="State Scheme">
+                <h3>MJPJAY <span class="tag">Maharashtra</span></h3>
+                <p>Specific to our region, providing <b>₹1.5 Lakh</b> for residents with valid ration cards.</p>
+                <p>Critical for families in Navi Mumbai and across the state.</p>
+            </div>
+
+            <div class="info-card">
+                <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c" alt="Child Nutrition">
+                <h3>Nutrition & Care Partnership</h3>
+                <p>We work with partners to ensure <b>97%</b> of children complete treatment through proper nutritional support.</p>
+                <p>Providing "Home Away from Home" accommodation for traveling families.</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <p>© 2026 Helping Hands Foundation | Dedicated to Childhood Cancer Relief</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Helping Hands Foundation </title>
+    <style>
+        body { margin:0; font-family:Arial, sans-serif; }
+        header { background:#2c7be5; color:white; padding:20px; text-align:center; }
+        nav { background:#333; display:flex; justify-content:center; position: sticky; top: 0; }
+        nav a { color:white; padding:14px 20px; text-decoration:none; }
+        nav a:hover { background:#2c7be5; }
+        .hero { 
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url("https://images.unsplash.com/photo-1529390079861-591de354faf5") no-repeat center/cover;
+            height:450px; color:white; display:flex; align-items:center; justify-content:center; flex-direction:column; text-shadow:2px 2px 5px black;
+        }
+        footer { background:#222; color:white; text-align:center; padding:20px; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+<header style="background:#512ce5; color:white; padding:20px; text-align:center;">
+    <h1>Sahyog Community</h1>
+    <p>Empowering Lives, Enabling Dreams since 1997</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="programs.html">Programs</a>
+    <a href="job.html">Job Opportunities</a>
+    <a href="donate.html">Donate</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<div class="hero" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?q=80&w=1200') no-repeat center/cover; height:450px; color:white; display:flex; align-items:center; justify-content:center; flex-direction:column; text-shadow:2px 2px 5px black; text-align:center;">
+    <h1 style="font-size: 2.5em;">Dignity. Respect. Equal Opportunity.</h1>
+    <p style="font-size: 1.2em; max-width: 700px;">Building an inclusive society where disability is never a barrier to achieving dreams.</p>
+    <br>
+    <button onclick="location.href='donate.html'" style="background:#28a745; color:white; border:none; padding:15px 30px; border-radius:5px; cursor:pointer; font-weight:bold;">Support Our Mission</button>
+</div>
+<section id="impact-stats" style="background: #2c7be5; color: white; padding: 60px 20px; text-align: center;">
+    <h2 style="color: white;">Our Reach & Impact</h2>
+    <p style="margin-bottom: 40px;">Click on any category to see how we help.</p>
+
+    <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 20px;">
+        
+        <div class="impact-card" onclick="showDetails('children')" style="cursor:pointer; flex: 1; min-width: 220px; padding: 25px; background: rgba(255,255,255,0.1); border-radius: 10px; transition: 0.3s;">
+            <h1 style="font-size: 3em; margin: 0;">1,200+</h1>
+            <p style="font-weight: bold;">Children Supported</p>
+        </div>
+
+        <div class="impact-card" onclick="showDetails('meals')" style="cursor:pointer; flex: 1; min-width: 220px; padding: 25px; background: rgba(255,255,255,0.1); border-radius: 10px; transition: 0.3s;">
+            <h1 style="font-size: 3em; margin: 0;">15,000+</h1>
+            <p style="font-weight: bold;">Nutritional Meals</p>
+        </div>
+
+        <div class="impact-card" onclick="showDetails('housing')" style="cursor:pointer; flex: 1; min-width: 220px; padding: 25px; background: rgba(255,255,255,0.1); border-radius: 10px; transition: 0.3s;">
+            <h1 style="font-size: 3em; margin: 0;">450+</h1>
+            <p style="font-weight: bold;">Families Housed</p>
+        </div>
+
+        <div class="impact-card" onclick="showDetails('survival')" style="cursor:pointer; flex: 1; min-width: 220px; padding: 25px; background: rgba(255,255,255,0.1); border-radius: 10px; transition: 0.3s;">
+            <h1 style="font-size: 3em; margin: 0;">94.5%</h1>
+            <p style="font-weight: bold;">Survival Rate</p>
+        </div>
+    </div>
+
+    <div id="detail-box" style="display:none; margin-top: 40px; background: white; color: #333; padding: 30px; border-radius: 15px; max-width: 800px; margin-left: auto; margin-right: auto; text-align: left; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+        <div id="detail-content">
+            </div>
+        <button onclick="document.getElementById('detail-box').style.display='none'" style="margin-top: 20px; background: #333; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">Close</button>
+    </div>
+</section>
+<section id="vision-mission" style="padding:60px 20px; text-align:center; max-width:900px; margin:auto;">
+    <div style="margin-bottom: 40px;">
+        <h2 style="color:#2c7be5;">Our Core Mission</h2>
+        <p style="font-size: 1.1em; line-height: 1.8;">
+            To empower visually impaired, disabled, and underprivileged people through developmental initiatives focusing on <b>educational, social, economic, cultural, and technological</b> aspects.
+        </p>
+    </div>
+
+    <div style="background:#f4f4f4; padding:30px; border-radius:15px; border-left: 10px solid #28a745;">
+        <h2 style="color:#333;">Vision 2030</h2>
+        <p style="font-size: 1.2em; font-weight: bold; color: #28a745;">Touching 1,000,000 Lives</p>
+        <p>We envision providing comprehensive solutions to disabled and underserved communities across India, ensuring every individual can live with dignity.</p>
+    </div>
+</section>
+<script>
+function showDetails(type) {
+    const box = document.getElementById('detail-box');
+    const content = document.getElementById('detail-content');
+    box.style.display = 'block';
+    
+    // Scroll to the detail box so user sees it
+    box.scrollIntoView({ behavior: 'smooth' });
+
+    if (type === 'children') {
+        content.innerHTML = `
+            <h3>Direct Medical Support</h3>
+            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=800&auto=format&fit=crop" style="width:100%; border-radius:10px; margin-bottom:15px;" alt="Medical Care">
+            <p>We've helped over 1,200 children access life-saving diagnostics like PET scans and MRIs. Only <b>54%</b> of children in India reach specialized care; we ensure our kids are part of that group.</p>
+        `;
+    } else if (type === 'meals') {
+        content.innerHTML = `
+            <h3>Nutritional Healing</h3>
+            <img src="cancer.jpeg" style="width:100%; border-radius:10px; margin-bottom:15px;" alt="Nutritional Meals">
+            <p>Malnutrition is a silent killer in cancer care. By providing 15,000+ protein-rich meals, we've helped achieve a <b>97% treatment completion rate</b> among our supported families.</p>
+        `;
+    } else if (type === 'housing') {
+        content.innerHTML = `
+            <h3>Home Away from Home</h3>
+            <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514" style="width:100%; border-radius:10px; margin-bottom:15px;" alt="Supportive Housing">
+            <p>For the 450+ families traveling to Mumbai, we provide free, clean accommodation. This prevents families from sleeping on pavements, which reduces infection risks during chemotherapy.</p>
+        `;
+    } else if (type === 'survival') {
+        content.innerHTML = `
+            <h3>Celebrating Survival</h3>
+            <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?q=80&w=800&auto=format&fit=crop" style="width:100%; border-radius:10px; margin-bottom:15px;" alt="Healthy Children">
+            <p>India is seeing a remarkable <b>94.5% five-year survival rate</b> for children who complete their full protocols. We track our survivors to ensure they lead healthy, productive lives.</p>
+        `;
+    }
+}
+</script>
+
+<style>
+    .impact-card:hover {
+        background: rgba(255,255,255,0.2) !important;
+        transform: translateY(-5px);
+    }
+</style>
+
+
+<footer><p>© 2026 Helping Hands Foundation</p></footer>
+</body>
+</html>

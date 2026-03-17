@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate Now - Helping Hands</title>
+    <style>
+        :root {
+            --primary: #2c7be5;
+            --accent: #28a745;
+            --dark: #1e293b;
+            --bg-light: #0b6ccd;
+        }
+
+        body { 
+            margin: 0; 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            background: var(--bg-light); 
+            color: var(--dark); 
+        }
+
+        header { 
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url("https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=1200&auto=format&fit=crop");
+            background-size: cover;
+            background-position: center;
+            color: white; 
+            padding: 80px 20px; 
+            text-align: center;
+        }
+
+        nav { background: #333; display: flex; justify-content: center; position: sticky; top: 0; z-index: 1000; }
+        nav a { color: white; padding: 18px 25px; text-decoration: none; font-weight: 600; }
+        nav a:hover { background: var(--primary); }
+
+        .form-container { 
+            max-width: 800px; 
+            margin: 40px auto; 
+            background: white; 
+            padding: 40px; 
+            border-radius: 15px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); 
+        }
+
+        .section-header { 
+            background: #f1f5f9; 
+            padding: 10px 15px; 
+            font-weight: bold; 
+            margin: 25px 0 15px 0;
+            border-left: 4px solid var(--primary);
+        }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .full-width { grid-column: span 2; }
+
+        input, select, textarea { 
+            width: 100%; 
+            padding: 12px; 
+            border: 1px solid #cbd5e1; 
+            border-radius: 6px; 
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+
+        .amount-display { 
+            font-size: 1.5rem; 
+            font-weight: bold; 
+            color: var(--primary); 
+            background: #f8fafc;
+            border: 1px dashed var(--primary);
+            text-align: center;
+        }
+
+        .total-box { 
+            background: #2c7be5; 
+            color: white;
+            padding: 25px; 
+            text-align: center; 
+            margin-top: 30px; 
+            border-radius: 8px;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .donate-btn { 
+            display: block; 
+            width: 100%; 
+            background: var(--accent); 
+            color: white; 
+            border: none; 
+            padding: 18px; 
+            font-size: 1.2rem; 
+            font-weight: bold; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            margin-top: 20px;
+        }
+
+        footer { 
+            background: linear-gradient(rgba(30, 41, 59, 0.9), rgba(30, 41, 59, 0.9)), 
+                        url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=1200&auto=format&fit=crop');
+            background-size: cover;
+            color: white; 
+            text-align: center; 
+            padding: 60px 20px; 
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Donation Form</h1>
+    <p>Every rupee brings us closer to an inclusive world</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="programs.html">Programs</a>
+    <a href="job.html">Job Opportunities</a>
+    <a href="donate.html">Donate</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<div class="form-container">
+    <div class="breadcrumb">Home > Donation Forms</div>
+    <h1 class="form-title">Donation Form</h1>
+
+   <form id="donationForm" action="https://formspree.io/f/mjgapbaz" method="POST" onsubmit="handleProceed(event)">
+        <input type="hidden" name="_next" value="https://your-website.com/payment.html">
+    
+   
+    <div class="section-header">Donation Amount</div>
+    <input type="number" id="userAmount" name="Donation_Amount" min="1" value="1" oninput="updateTotal()" style="font-size: 1.2rem; border: 2px solid var(--primary);">
+
+    <div class="section-header">Personal Info</div>
+    <div class="form-grid">
+        <div><input type="text" name="First_Name" placeholder="First Name *" required></div>
+        <div><input type="text" name="Last_Name" placeholder="Last Name *" required></div>
+        <div><input type="email" name="Email" placeholder="Email Address *" required></div>
+        <div><input type="tel" name="Phone" placeholder="Phone *" required></div>
+        <div class="full-width">
+            <input type="text" name="PAN_Number" placeholder="PAN Number (For Tax Exemption) *" required>
+        </div>
+    </div>
+
+    <div class="section-header">Billing Details</div>
+    <div class="form-grid">
+        <label>Country *</label>
+    <select name="country" id="country" required>
+        <option value="">Select Country</option>
+        <option value="India">India</option>
+        <option value="USA">United States</option>
+        <option value="UK">United Kingdom</option>
+        <option value="Australia">Australia</option>
+        <option value="Canada">Canada</option>
+        <option value="UAE">United Arab Emirates</option>
+        <option value="Others">Others</option>
+    </select>
+        <label>State *</label>
+                <select Name="State" required>
+                    <option value="">Select State</option>
+                    <option>Andhra Pradesh</option>
+                    <option>Arunachal Pradesh</option>
+                    <option>Assam</option>
+                    <option>Bihar</option>
+                    <option>Chhattisgarh</option>
+                    <option>Goa</option>
+                    <option>Gujarat</option>
+                    <option>Haryana</option>
+                    <option>Himachal Pradesh</option>
+                    <option>Jammu and Kashmir</option>
+                    <option>Jharkhand</option>
+                    <option>Karnataka</option>
+                    <option>Kerala</option>
+                    <option>Madhya Pradesh</option>
+                    <option>Maharashtra</option>
+                    <option>Manipur</option>
+                    <option>Meghalaya</option>
+                    <option>Mizoram</option>
+                    <option>Nagaland</option>
+                    <option>Orissa</option>
+                    <option>Punjab</option>
+                    <option>Rajasthan</option>
+                    <option>Sikkim</option>
+                    <option>Tamil Nadu</option>
+                    <option>Telangana</option>
+                    <option>Tripura</option>
+                    <option>Uttarakhand</option>
+                    <option>Uttar Pradesh</option>
+                    <option>West Bengal</option>
+                    <option>Andaman and Nicobar Islands</option>
+                    <option>Chandigarh</option>
+                    <option>Dadar and Nagar Haveli</option>
+                    <option>Daman and Diu</option>
+                    <option>Delhi</option>
+                    <option>Lakshadweep</option>
+                    <option>Pondicherry</option>
+                </select>
+            
+            <div><input type="text" name="City" placeholder="City Name *" required></div>
+            <div class="full-width"><input type="text" name="Address" placeholder="Address line 1 *" required></div>
+        </div>
+
+        <div class="total-box">
+            Donation Total: <span id="displayTotal">₹1.00</span>
+        </div>
+        <button type="submit" class="donate-btn" id="submitBtn">Proceed to Donate</button>
+    </form>
+</div>
+<footer>
+    <h2>Mumbai NGO Hub</h2>
+    <p>Touching 1,000,000 lives by 2030</p>
+</footer>
+
+<script>
+    function updateTotal() {
+        const amount = document.getElementById('userAmount').value;
+        const display = document.getElementById('displayTotal');
+        if (amount && amount > 0) {
+            display.innerText = "₹" + parseFloat(amount).toLocaleString('en-IN', {
+                minimumFractionDigits: 2
+            });
+        } else {
+            display.innerText = "₹0.00";
+        }
+    }
+
+    // Handle Form Submission via AJAX
+    var form = document.getElementById("donationForm");
+    
+    async function handleSubmit(event) {
+        event.preventDefault(); // Stop the form from loading the Formspree page
+        
+        var status = document.getElementById("submitBtn");
+        var data = new FormData(event.target);
+        
+        // Save amount for the next page
+        const amount = document.getElementById('userAmount').value;
+        localStorage.setItem('donationAmount', amount);
+
+        status.innerText = "Sending...";
+
+        // Send data to Formspree in the background
+        fetch("https://formspree.io/f/mjgapbaz", {
+            method: 'POST',
+            body: data,
+            headers: {
+                'Accept': 'application/json'
+            }
+        }).then(response => {
+            if (response.ok) {
+                // REDIRECT IMMEDIATELY ON SUCCESS
+                window.location.href = "payment.html";
+            } else {
+                alert("Oops! There was a problem submitting your form. Please try again.");
+                status.innerText = "Proceed to Donate";
+            }
+        }).catch(error => {
+            alert("Network error. Please check your connection.");
+            status.innerText = "Proceed to Donate";
+        });
+    }
+    
+    form.addEventListener("submit", handleSubmit);
+    window.onload = updateTotal;
+</script>
+</body>
+</html>

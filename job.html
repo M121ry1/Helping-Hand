@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers & Jobs- Helping Hands</title>
+    <style>
+        :root {
+            --primary: #2c7be5;
+            --accent: #28a745;
+            --dark: #1e293b;
+            --bg-light: #0d7bea;
+        }
+
+        body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg-light); color: var(--dark); }
+
+        header { 
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=1200&auto=format&fit=crop');
+            background-size: cover; background-position: center; color: white; padding: 80px 20px; text-align: center;
+        }
+
+        nav { background: #333; display: flex; justify-content: center; position: sticky; top: 0; z-index: 1000; }
+        nav a { color: white; padding: 18px 25px; text-decoration: none; font-weight: 600; transition: 0.3s; }
+        nav a:hover { background: var(--primary); }
+
+        .container { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        .form-container { background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+
+        .section-header { background: #f1f5f9; padding: 12px; font-weight: bold; margin: 25px 0 15px 0; border-left: 4px solid var(--primary); }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .full-width { grid-column: span 2; }
+
+        label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 0.9rem; }
+        input, select, textarea { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
+
+        /* Dynamic Sections */
+        #volunteer-fields, #staff-fields { display: none; border-top: 2px dashed #eee; margin-top: 20px; padding-top: 20px; animation: fadeIn 0.5s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .submit-btn { background: var(--accent); color: white; border: none; padding: 18px; font-size: 1.1rem; font-weight: bold; border-radius: 8px; cursor: pointer; width: 100%; margin-top: 30px; transition: 0.3s; }
+        .submit-btn:hover { background: #218838; transform: translateY(-2px); }
+
+        footer { background: #1e293b; color: white; text-align: center; padding: 40px 20px; margin-top: 60px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Join Our Mission</h1>
+    <p>Contributing to Mumbai's inclusive growth through service and leadership</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="programs.html">Programs</a>
+    <a href="job.html">Job Opportunities</a>
+    <a href="donate.html">Donate</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<div class="container">
+    <div class="form-container">
+        <form id="careerForm" enctype="multipart/form-data">
+            
+            <div class="section-header">1. Application Type</div>
+            <div class="full-width">
+                <label>Which role are you applying for? *</label>
+                <select name="Job_Role" id="roleSelector" onchange="toggleFormSections()" required>
+                    <option value="">-- Select Role --</option>
+                    <option value="Governance">Governance & Leadership (Decision Makers)</option>
+                    <option value="Program_Management">Program Management (Execution)</option>
+                    <option value="Teacher">Communications & Outreach (Teacher)</option>
+                    <option value="Resource_Mobilization">Resource Mobilization (Fundraising)</option>
+                    <option value="Volunteer">As a Volunteer</option>
+                </select>
+            </div>
+
+            <div class="section-header">2. Basic Contact Info</div>
+            <div class="form-grid">
+                <div><label>Full Name *</label><input type="text" name="Full_Name" required></div>
+                <div><label>Email ID *</label><input type="email" name="Email" required></div>
+                <div>
+                    <label>Country Code *</label>
+                    <select name="Dial_Code">
+                        <option value="+91">+91 (India)</option>
+                        <option value="+1">+1 (USA/Canada)</option>
+                        <option value="+44">+44 (UK)</option>
+                        <option value="+971">+971 (UAE)</option>
+                    </select>
+                </div>
+                <div><label>Mobile Number *</label><input type="tel" name="Mobile" required></div>
+            </div>
+
+            <div id="staff-fields">
+                <div class="section-header">3. Professional Details</div>
+                <div class="full-width">
+                    <label>Upload your Resume/CV (PDF/DOC) *</label>
+                    <input type="file" id="resumeUpload" name="Resume" accept=".pdf,.doc,.docx">
+                </div>
+                <div class="full-width">
+                    <label>Briefly describe your relevant experience</label>
+                    <textarea name="Experience_Summary" rows="3"></textarea>
+                </div>
+            </div>
+
+            <div id="volunteer-fields">
+                <div class="section-header">3. Volunteer Profile</div>
+                <div class="form-grid">
+                    <div>
+                        <label>Gender *</label>
+                        <select name="Gender"><option>Male</option><option>Female</option><option>Others</option></select>
+                    </div>
+                    <div><label>DOB *</label><input type="date" name="DOB"></div>
+                    <div class="full-width"><label>Aadhar Number *</label><input type="text" name="Aadhar"></div>
+                    
+                    <div>
+                        <label>State *</label>
+                        <select name="State">
+                            <option>Maharashtra</option><option>Delhi</option><option>Karnataka</option><option>Uttar Pradesh</option>
+                        </select>
+                    </div>
+                    <div><label>District *</label><input type="text" name="District"></div>
+                    
+                    <div class="full-width"><label>Occupation *</label><input type="text" name="Occupation"></div>
+                    
+                    <div class="full-width">
+                        <label>Preferred Area of Service</label>
+                        <div style="display:flex; gap:10px; padding:10px 0; font-size:0.85rem;">
+                            <input type="checkbox" name="Area" value="Social"> Social
+                            <input type="checkbox" name="Area" value="Environmental"> Environmental
+                            <input type="checkbox" name="Area" value="Healthcare"> Health
+                            <input type="checkbox" name="Area" value="Education"> Education
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">Submit Application</button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Samarthanam Trust | National Award Winning NGO</p>
+</footer>
+
+<script>
+    function toggleFormSections() {
+        const role = document.getElementById("roleSelector").value;
+        const volSection = document.getElementById("volunteer-fields");
+        const staffSection = document.getElementById("staff-fields");
+        const resumeInput = document.getElementById("resumeUpload");
+
+        if (role === "Volunteer") {
+            volSection.style.display = "block";
+            staffSection.style.display = "none";
+            resumeInput.required = false;
+        } else if (role !== "") {
+            volSection.style.display = "none";
+            staffSection.style.display = "block";
+            resumeInput.required = true;
+        } else {
+            volSection.style.display = "none";
+            staffSection.style.display = "none";
+        }
+    }
+
+    // AJAX Form Submission
+    const form = document.getElementById("careerForm");
+    form.addEventListener("submit", async function(e) {
+        e.preventDefault();
+        const btn = document.getElementById("submitBtn");
+        btn.innerText = "Processing...";
+        
+        const formData = new FormData(form);
+        
+        fetch("https://formspree.io/f/mjgapbaz", {
+            method: "POST",
+            body: formData,
+            headers: { 'Accept': 'application/json' }
+        }).then(response => {
+            if (response.ok) {
+                // Redirect to a specific thank you page for jobs if you have one
+                window.location.href = "thankyou.html";
+            } else {
+                alert("Submission failed. Please try again.");
+                btn.innerText = "Submit Application";
+            }
+        }).catch(error => {
+            alert("Error connecting to server.");
+            btn.innerText = "Submit Application";
+        });
+    });
+</script>
+
+</body>
+</html>

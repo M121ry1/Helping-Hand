@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You - Helping Hands</title>
+    <style>
+        :root {
+            --primary: #2c7be5;
+            --accent: #28a745;
+            --dark: #1e293b;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            background: #f1f5f9; 
+            margin: 0; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .thank-you-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .success-icon { font-size: 60px; color: var(--accent); margin-bottom: 10px; }
+
+        /* Receipt Slip Section */
+        #donation-slip {
+            margin: 25px 0;
+            padding: 20px;
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            text-align: left;
+            background: #fff;
+        }
+
+        .slip-header {
+            text-align: center;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+        }
+
+        .slip-row { display: flex; justify-content: space-between; margin: 8px 0; font-size: 0.9rem; }
+        .label { color: #64748b; font-weight: 600; }
+        .value { color: var(--dark); font-weight: bold; }
+
+        .btn-print {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .btn-home {
+            display: block;
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* PRINT LOGIC: Hide everything except the slip */
+        @media print {
+            body { background: white; }
+            .success-icon, h1, p, .btn-print, .btn-home { display: none !important; }
+            .thank-you-card { box-shadow: none; padding: 0; }
+            #donation-slip { border: 1px solid #000; margin: 0; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="thank-you-card">
+    <div class="success-icon">✔</div>
+    <h1>Thank You!</h1>
+    <p>Your contribution helps us reach 1,000,000 lives.</p>
+
+    <div id="donation-slip">
+        <div class="slip-header">
+            <h3 style="margin:0; color:var(--primary);">Donation Acknowledgement</h3>
+        </div>
+        <div class="slip-row">
+            <span class="label">Date:</span>
+            <span class="value" id="slipDate"></span>
+        </div>
+        <div class="slip-row">
+            <span class="label">Receipt No:</span>
+            <span class="value" id="receiptId"></span>
+        </div>
+        <div class="slip-row" style="background: #f0f7ff; padding: 5px; border-radius: 4px;">
+            <span class="label">Amount Paid:</span>
+            <span class="value" id="slipAmount">₹0.00</span>
+        </div>
+        <div class="slip-row">
+            <span class="label">Payment:</span>
+            <span class="value">Verified via Screenshot</span>
+        </div>
+    </div>
+
+    <button class="btn-print" onclick="window.print()">🖨 Print Receipt</button>
+    <a href="index.html" class="btn-home">Back to Homepage</a>
+</div>
+
+<script>
+    // Set current date
+    document.getElementById('slipDate').innerText = new Date().toLocaleDateString('en-IN');
+    
+    // Generate random receipt ID
+    document.getElementById('receiptId').innerText = "SAM-" + Math.floor(100000 + Math.random() * 900000);
+
+    // Get amount from previous page
+    const amount = localStorage.getItem('donationAmount');
+    if (amount) {
+        document.getElementById('slipAmount').innerText = "₹" + parseFloat(amount).toLocaleString('en-IN', { minimumFractionDigits: 2 });
+    }
+</script>
+
+</body>
+</html>

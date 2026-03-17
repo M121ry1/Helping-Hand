@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Method - Helping Hands</title>
+    <style>
+        :root {
+            --primary: #2c7be5;
+            --dark: #1e293b;
+            --accent: #28a745;
+            --gray: #64748b;
+        }
+
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background: #f1f5f9; 
+            margin: 0; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            padding: 20px;
+        }
+
+        .payment-box { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 20px; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1); 
+            width: 100%; 
+            max-width: 500px; 
+            text-align: center; 
+        }
+
+        .amount-highlight { 
+            font-size: 2rem; 
+            color: var(--primary); 
+            font-weight: 800; 
+            margin-bottom: 20px; 
+            padding: 15px;
+            background: #f0f7ff;
+            border-radius: 12px;
+        }
+
+        .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .tab-btn.active { border-color: var(--primary); color: var(--primary); background: #f0f7ff; }
+
+        .method-content { display: none; text-align: left; animation: fadeIn 0.4s ease; }
+        .method-content.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        .bank-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 15px;
+            background: #f8fafc;
+        }
+
+        .detail-row { display: flex; justify-content: space-between; margin: 8px 0; font-size: 0.9rem; }
+        .label { color: var(--gray); }
+        .value { font-weight: 700; color: var(--dark); }
+
+        .qr-container { text-align: center; padding: 10px; }
+        .qr-container img { width: 180px; border-radius: 10px; border: 1px solid #eee; }
+
+        /* Upload Section */
+        .upload-section {
+            margin-top: 25px;
+            padding: 15px;
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            background: #fff;
+        }
+        .upload-section label { display: block; font-weight: 600; margin-bottom: 10px; color: var(--dark); }
+        input[type="file"] { font-size: 0.8rem; color: var(--gray); }
+
+        .btn-confirm {
+            width: 100%;
+            margin-top: 20px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .back-link { margin-top: 20px; display: block; color: var(--gray); text-decoration: none; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+
+<div class="payment-box">
+    <h2 style="margin-top:0;">Payment Details</h2>
+    <div class="amount-highlight" id="finalAmount">₹1.00</div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="showMethod('upi', this)">UPI / QR</button>
+        <button class="tab-btn" onclick="showMethod('bank', this)">Bank Transfer</button>
+    </div>
+
+    <div id="upi" class="method-content active">
+        <div class="qr-container">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=6388408397-1@naviaxis%26pn=ASHA%26cu=INR" alt="UPI QR">
+            <p style="font-size: 0.85rem; color: var(--gray); margin-top:10px;">Scan with G-Pay, PhonePe, or Paytm</p>
+        </div>
+    </div>
+
+    <div id="bank" class="method-content">
+        <div class="bank-card">
+            <div class="detail-row"><span class="label">A/C Name:</span> <span class="value">ASHA</span></div>
+            <div class="detail-row"><span class="label">A/C No:</span> <span class="value">237102000001601</span></div>
+            <div class="detail-row"><span class="label">IFSC:</span> <span class="value">IBKL0000237</span></div>
+            <div class="detail-row"><span class="label">Bank:</span> <span class="value">IDBI Bank</span></div>
+            <div class="detail-row"><span class="label">Branch:</span> <span class="value">Powai, Mumbai</span></div>
+        </div>
+    </div>
+
+    <div class="upload-section">
+        <label>Upload Payment Screenshot *</label>
+        <input type="file" id="proof" accept="image/*" required>
+    </div>
+
+    <button class="btn-confirm" onclick="validateAndProceed()">I Have Paid</button>
+    <a href="donate.html" class="back-link">← Edit Amount</a>
+</div>
+
+<script>
+    // Sync Amount
+    const savedAmount = localStorage.getItem('donationAmount');
+    if (savedAmount) {
+        document.getElementById('finalAmount').innerText = "₹" + parseFloat(savedAmount).toLocaleString('en-IN', {
+            minimumFractionDigits: 2
+        });
+    }
+
+    // Tab Switching Logic
+    function showMethod(methodId, btn) {
+        document.querySelectorAll('.method-content').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+        
+        document.getElementById(methodId).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    // Validation
+    function validateAndProceed() {
+        const fileInput = document.getElementById('proof');
+        if (!fileInput.value) {
+            alert("Please upload a screenshot of your payment to proceed.");
+            return;
+        }
+        window.location.href = 'thankyou.html';
+    }
+</script>
+
+</body>
+</html>

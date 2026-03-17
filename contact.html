@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Helping Hands</title>
+    <style>
+        :root {
+            --primary: #2c7be5;
+            --accent: #28a745;
+            --dark: #1e293b;
+        }
+
+        body { 
+            margin: 0; 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            background: #f8fafc; 
+            color: var(--dark); 
+        }
+
+        /* 1. Header with Background Picture */
+        header { 
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1566552881560-0be862a7c445?q=80&w=1200&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            color: white; 
+            padding: 100px 20px; 
+            text-align: center;
+        }
+
+        nav { 
+            background: #333; 
+            display: flex; 
+            justify-content: center; 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+        }
+
+        nav a { color: white; padding: 18px 25px; text-decoration: none; font-weight: 600; }
+        nav a:hover { background: var(--primary); }
+
+        .container { max-width: 1200px; margin: auto; padding: 60px 20px; }
+        
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+            gap: 30px; 
+        }
+
+        .contact-card { 
+            background: white; 
+            border-radius: 15px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); 
+            transition: 0.3s;
+            overflow: hidden;
+            border: 1px solid #eef2f6;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-card:hover { transform: translateY(-10px); }
+
+        .card-header { padding: 20px; display: flex; align-items: center; gap: 15px; background: #fcfdfe; border-bottom: 1px solid #eee; }
+        .logo-box { width: 50px; height: 50px; border-radius: 8px; border: 1px solid #eee; padding: 5px; background: white; }
+        .logo-box img { width: 100%; height: 100%; object-fit: contain; }
+
+        .card-body { padding: 25px; flex-grow: 1; }
+        .tag { font-size: 0.7rem; font-weight: bold; color: var(--primary); text-transform: uppercase; }
+        
+        .details p { margin: 10px 0; font-size: 0.95rem; color: #555; }
+
+        .map-btn { 
+            display: block; 
+            text-align: center; 
+            background: var(--primary); 
+            color: white; 
+            padding: 12px; 
+            text-decoration: none; 
+            border-radius: 8px; 
+            font-weight: bold;
+            margin-top: auto;
+        }
+
+        /* 2. Middle Background Section (Interactive Parallax) */
+        .middle-parallax {
+            background: linear-gradient(rgba(44, 123, 229, 0.8), rgba(44, 123, 229, 0.8)), 
+                        url('https://images.unsplash.com/photo-1524069290683-0457abfe42c3?q=80&w=1200&auto=format&fit=crop');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            padding: 100px 20px;
+            color: white;
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .middle-parallax h2 { font-size: 2.5rem; margin-bottom: 15px; }
+        .middle-parallax p { font-size: 1.2rem; max-width: 700px; margin: auto; opacity: 0.9; }
+
+        /* 3. Footer with Background Picture */
+        footer { 
+            background: linear-gradient(rgba(30, 41, 59, 0.85), rgba(30, 41, 59, 0.85)), 
+                        url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=1200&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            color: white; 
+            text-align: center; 
+            padding: 80px 20px; 
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Mumbai NGO Hub</h1>
+    <p>Empowering the Visually Impaired and Underprivileged</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="programs.html">Programs</a>
+    <a href="job.html">Job Opportunities</a>
+    <a href="donate.html">Donate</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<div class="container">
+    <div class="grid">
+        <div class="contact-card">
+            <div class="card-header">
+                <div class="logo-box"><img src="Asha.jpeg" alt="Logo"></div>
+                <div><span class="tag">Education</span><h3>Asha Mumbai</h3></div>
+            </div>
+            <div class="card-body">
+                <p>📍 Paradise 2, Ground Floor Muktershwar Asharam Rd. IIT Main Gate Powai Mumbai 400076</p>
+                <p>📞+91-99876 95413</p>
+                <p>📞 +91-77387 65413 </p>
+                <p> 📧mumbai@ashanet.org </p>
+                <a href="https://share.google/gUWQ3wMHnhbgpQGGl" target="_blank" class="map-btn">View Location</a>
+            </div>
+        </div>
+
+        <div class="contact-card">
+            <div class="card-header">
+                <div class="logo-box"><img src="TMC.jpeg" alt="TMC Logo"></div>
+                <div><span class="tag">Healthcare</span><h3>Tata Memorial Center </h3></div>
+            </div>
+            <div class="card-body">
+                <div class="details">
+                    <p>📍 Dr. E Borges Road, Parel, Mumbai 400012</p>
+                    <p>📞 +91 22 2417 7000, 24177300, 69537300</p>
+                    <p>📧 fundraising@tmc.gov.in</p>
+                </div>
+                <a href="https://maps.app.goo.gl/zLDGDsQsPfEKdMUB9" target="_blank" class="map-btn">View on Google Maps</a>
+            </div>
+        </div>
+
+        <div class="contact-card">
+            <div class="card-header">
+                <div class="logo-box">
+                    <img src="Help Age India.png" alt="Help Age India">
+                </div>
+                <div>
+                    <span class="tag">Elderly Care</span>
+                    <h3>Help Age India</h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="details">
+                    <p>📍No. 34-A, 44, JP Rd, Gharkul Society, Manish Nagar, Four Bungalows, Andheri West, Mumbai, Maharashtra 400053</p>
+                    <p>📞011-41688955</p>
+                    <p>📞 56- 42030400</p>
+                    <p>📧 headoffice@helpageindia.org</p>
+                </div>
+                <a href="https://maps.google.com/?q=HelpAge+India+Navi+Mumbai" target="_blank" class="map-btn">📍 Open Navigation</a>
+            </div>
+        </div>
+
+        <div class="contact-card">
+            <div class="card-header">
+                <div class="logo-box"><img src="Trust.jpeg" alt="Logo"></div>
+                <div><span class="tag">Socially Help</span><h3>Samarthanam Trust for the Disabled</h3></div>
+            </div>
+            <div class="card-body">
+                <p>📍 D, G+2, Landmark - Shree, Nandikeshwar Mandir, Kurla Kamgar CHS LTD, Row House, 15, SG Barve Marg, Kamgaar Nagar, Kurla, Mumbai, Maharashtra 400024</p>
+                <p>📞 Helpline No.080-68333999</p>
+                <p>📞+91 80 25721444 / 9922</p>
+                <p>📞+91 9480809586</p>
+                <p>📧info@samarthanam.org</p>
+                <a href="https://maps.app.goo.gl/P9UKqLAdSBdw1nLq5" target="_blank" class="map-btn">View Location</a>
+            </div>
+        </div>
+    </div> </div> <div class="middle-parallax">
+    <h2>Empowering 1,000,000 Lives</h2>
+    <p>By 2030, we aim to provide comprehensive solutions to disabled communities across India. Your support makes this possible.</p>
+</div>
+
+<div class="container" style="text-align: center;">
+    <h3>Have a Specific Question?</h3>
+    <p>Email us at: <b>on any email id;</b></p>
+</div>
+
+<footer>
+    <div style="max-width: 800px; margin: auto;">
+        <h2>Samarthanam Trust for the Disabled</h2>
+        <p>National Award Winner | Supporting PwDs since 1997</p>
+        <p style="margin-top: 20px; opacity: 0.7;">© 2026 National NGO Directory</p>
+    </div>
+</footer>
+
+</body>
+</html>
